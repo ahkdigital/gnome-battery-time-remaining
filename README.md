@@ -2,6 +2,9 @@
 
 A lightweight, event-driven (zero-polling) GNOME Shell extension that displays remaining battery time on the far right of the top bar—right next to GNOME's built-in battery icon and percentage.
 
+<img width="2559" height="1599" alt="battery" src="https://github.com/user-attachments/assets/b377e882-1c85-401f-905a-f4902d85dbf0" />
+<img width="2559" height="1599" alt="charging" src="https://github.com/user-attachments/assets/34607a7a-c0fc-4ba3-be41-e39331ee8ba7" />
+
 ## Features
 
 * **Event-driven (`UPowerGlib`):** Reacts directly to UPower `DisplayDevice` property signals with zero background polling.
