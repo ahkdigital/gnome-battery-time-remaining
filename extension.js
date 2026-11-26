@@ -62,17 +62,31 @@ export default class BatteryTimeRemainingExtension extends Extension {
         const rate = this._device.energy_rate;
         const pct = Math.round(this._device.percentage);
 
-        if (state === UPower.DeviceState.DISCHARGING && tte > 0) {
-            const formatted = this._formatTime(tte);
-            this._label.set_text(formatted);
-            this._statusItem.label.set_text(`Battery: ${pct}% (${formatted} left)`);
-            this._rateItem.label.set_text(`Discharge rate: ${rate.toFixed(1)} W`);
+        if (state === UPower.DeviceState.DISCHARGING) {
+            if (tte > 0) {
+                const formatted = this._formatTime(tte);
+                this._label.set_text(formatted);
+                this._statusItem.label.set_text(`Battery: ${pct}% (${formatted} left)`);
+            } else {
+                this._label.set_text('…');
+                this._statusItem.label.set_text(`Battery: ${pct}% (Estimating…)`);
+            }
+            this._rateItem.label.set_text(
+                rate > 0 ? `Discharge rate: ${rate.toFixed(1)} W` : 'Discharge rate: Estimating…'
+            );
             this._indicator.visible = true;
-        } else if (state === UPower.DeviceState.CHARGING && ttf > 0) {
-            const formatted = this._formatTime(ttf);
-            this._label.set_text(`⚡ ${formatted}`);
-            this._statusItem.label.set_text(`Charging: ${pct}% (${formatted} to full)`);
-            this._rateItem.label.set_text(`Charge rate: ${rate.toFixed(1)} W`);
+        } else if (state === UPower.DeviceState.CHARGING) {
+            if (ttf > 0) {
+                const formatted = this._formatTime(ttf);
+                this._label.set_text(`⚡ ${formatted}`);
+                this._statusItem.label.set_text(`Charging: ${pct}% (${formatted} to full)`);
+            } else {
+                this._label.set_text('⚡ …');
+                this._statusItem.label.set_text(`Charging: ${pct}% (Estimating…)`);
+            }
+            this._rateItem.label.set_text(
+                rate > 0 ? `Charge rate: ${rate.toFixed(1)} W` : 'Charge rate: Estimating…'
+            );
             this._indicator.visible = true;
         } else {
             this._indicator.visible = false;
