@@ -1,0 +1,12 @@
+{
+  "uuid": "battery-time-remaining@local",
+  "name": "Battery Time Remaining",
+  "description": "Displays remaining battery time (and wattage in popup) on the right side of the GNOME top bar.",
+  "url": "https://github.com/ahkdigital/gnome-battery-time-remaining",
+  "shell-version": [
+    "50",
+    "51",
+    "52"
+  ],
+  "version": 1
+}
